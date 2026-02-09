@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noureddine Transport | نوردين للنقل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --morocco-red: #c1272d;
+            --italy-green: #008c45;
+            --road-grey: #333;
+            --accent-yellow: #ffce00;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 0;
+            background: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Language Bar */
+        .lang-bar {
+            width: 100%;
+            background: white;
+            padding: 10px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .lang-btn {
+            border: 1px solid #ddd;
+            background: #fff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Catchy Transport Header */
+        .transport-header {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Moving Truck Animation */
+        .truck-icon {
+            font-size: 2rem;
+            position: absolute;
+            bottom: 5px;
+            animation: drive 10s linear infinite;
+        }
+
+        @keyframes drive {
+            from { left: -50px; }
+            to { left: 110%; }
+        }
+
+        .road-line {
+            height: 4px;
+            background: white;
+            width: 100%;
+            position: absolute;
+            bottom: 0;
+            border-bottom: 2px dashed var(--accent-yellow);
+        }
+
+        /* Main Card */
+        .card {
+            background: white;
+            width: 90%;
+            max-width: 450px;
+            margin: -20px auto 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .route-section {
+            padding: 30px 20px;
+            text-align: center;
+            background: linear-gradient(to bottom, #ffffff, #f9f9f9);
+        }
+
+        .direction-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--road-grey);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .date-container {
+            border: 3px solid #eee;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 10px 0;
+        }
+
+        .date-label { color: #666; font-size: 1rem; margin-bottom: 5px; }
+        .date-text { font-size: 2.2rem; color: var(--morocco-red); font-weight: 900; }
+
+        .contact-area { padding: 20px; display: flex; flex-direction: column; gap: 15px; }
+        
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            padding: 18px;
+            border-radius: 12px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .btn-wa { background: #25D366; }
+        .btn-call { background: var(--primary); }
+
+        /* Admin Section */
+        #admin-panel {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); z-index: 1000; color: white; padding: 40px 20px;
+        }
+        .admin-form input, .admin-form select { width: 100%; padding: 15px; margin: 10px 0; border-radius: 8px; }
+
+        .rtl { direction: rtl; }
+        footer { padding: 30px; color: #999; font-size: 0.8rem; cursor: pointer; }
+    </style>
+</head>
+<body class="rtl" id="body-tag">
+
+<div class="lang-bar">
+    <button class="lang-btn" onclick="setLang('ar')">🇲🇦 العربية</button>
+    <button class="lang-btn" onclick="setLang('it')">🇮🇹 Italiano</button>
+</div>
+
+<div class="transport-header">
+    <i class="fas fa-truck truck-icon"></i>
+    <h1 style="margin:0;">NOUREDDINE TRANSPORT</h1>
+    <p id="sub-header">نقل البضائع بين إيطاليا والمغرب</p>
+    <div class="road-line"></div>
+</div>
+
+<div class="card">
+    <div class="route-section">
+        <div id="dir-display" class="direction-pill">إيطاليا ⬅️ المغرب</div>
+        
+        <div class="date-container">
+            <div id="lbl-departure" class="date-label">تاريخ الرحلة القادمة:</div>
+            <div id="date-display" class="date-text">في انتظار التحديد</div>
+        </div>
+    </div>
+
+    <div class="contact-area">
+        <a href="https://wa.me/212682831720" class="btn btn-wa">
+            <i class="fab fa-whatsapp"></i> <span id="btn-wa-text">واتساب المغرب</span>
+        </a>
+        <a href="tel:+393884205174" class="btn btn-call">
+            <i class="fas fa-phone"></i> <span id="btn-call-text">اتصل بإيطاليا</span>
+        </a>
+    </div>
+</div>
+
+<footer onclick="openAdmin()">
+    &copy; 2026 Noureddine Transport - Admin
+</footer>
+
+<div id="admin-panel">
+    <h2>لوحة التحكم / Admin</h2>
+    <div class="admin-form">
+        <label>تاريخ الرحلة / Data:</label>
+        <input type="text" id="in-date" placeholder="مثال: 15 مارس">
+        
+        <label>الاتجاه / Direzione:</label>
+        <select id="in-route">
+            <option value="IT-MA">إيطاليا ⬅️ المغرب (IT-MA)</option>
+            <option value="MA-IT">المغرب ⬅️ إيطاليا (MA-IT)</option>
+        </select>
+        
+        <button onclick="saveSettings()" style="background:var(--italy-green); color:white; border:none; width:100%; padding:15px; border-radius:10px; font-weight:bold;">حفظ التغييرات / SALVA</button>
+        <button onclick="closeAdmin()" style="background:none; color:white; border:none; width:100%; margin-top:20px;">إلغاء / Annulla</button>
+    </div>
+</div>
+
+<script>
+    const ADMIN_CODE = "1234"; // Password for Noureddine
+    let currentLang = 'ar';
+
+    function openAdmin() {
+        let pass = prompt("أدخل الرقم السري / Inserisci PIN:");
+        if (pass === ADMIN_CODE) document.getElementById('admin-panel').style.display = 'block';
+    }
+
+    function closeAdmin() { document.getElementById('admin-panel').style.display = 'none'; }
+
+    function saveSettings() {
+        const d = document.getElementById('in-date').value;
+        const r = document.getElementById('in-route').value;
+        if(d) localStorage.setItem('n_date', d);
+        localStorage.setItem('n_route', r);
+        applyData();
+        closeAdmin();
+    }
+
+    function applyData() {
+        const d = localStorage.getItem('n_date') || "يحدد لاحقا";
+        const r = localStorage.getItem('n_route') || "IT-MA";
+        const dir = document.getElementById('dir-display');
+        const lbl = document.getElementById('lbl-departure');
+        const sub = document.getElementById('sub-header');
+        const waText = document.getElementById('btn-wa-text');
+        const callText = document.getElementById('btn-call-text');
+
+        document.getElementById('date-display').innerText = d;
+
+        if(currentLang === 'ar') {
+            dir.innerText = (r === "IT-MA") ? "إيطاليا ⬅️ المغرب" : "المغرب ⬅️ إيطاليا";
+            lbl.innerText = "تاريخ الرحلة القادمة:";
+            sub.innerText = "نقل البضائع بين إيطاليا والمغرب";
+            waText.innerText = "واتساب المغرب";
+            callText.innerText = "اتصل بإيطاليا";
+        } else {
+            dir.innerText = (r === "IT-MA") ? "Italia ➡️ Marocco" : "Marocco ➡️ Italia";
+            lbl.innerText = "Prossima Partenza:";
+            sub.innerText = "Trasporto Merci Italia - Marocco";
+            waText.innerText = "WhatsApp Marocco";
+            callText.innerText = "Chiama Italia";
+        }
+    }
+
+    function setLang(l) {
+        currentLang = l;
+        const body = document.getElementById('body-tag');
+        if(l === 'ar') body.classList.add('rtl'); else body.classList.remove('rtl');
+        applyData();
+    }
+
+    // Initialize
+    window.onload = applyData;
+</script>
+
+</body>
+</html>
